@@ -1,0 +1,31 @@
+# Ignore everything
+*
+
+# Whitelist directories
+!*/
+
+# Ignore the following directories and its contents
+Model/
+Output/
+Cache/
+Data/temp/
+Data/judge/
+Data/classifier/
+Sandbox/
+wandb/
+
+*.pyc
+
+# Whitelist specific file types
+!*.py
+!*.ipynb
+!*.csv
+!*.json
+!*.txt
+!*.sh
+!*.job
+
+# Keep .gitignore and README tracked
+!.gitignore
+.DS_Store
+.vscode/

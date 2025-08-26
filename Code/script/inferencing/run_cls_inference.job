@@ -1,0 +1,29 @@
+#!/bin/bash
+#SBATCH --qos=huge-long
+#SBATCH --partition=clip
+#SBATCH --account=clip
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=24GB
+#SBATCH --gres=gpu:rtxa6000:1
+#SBATCH --time=1:00:00
+#SBATCH --output="Code/script/slurm_output/slurm-%A.out"
+
+source ~/.bashrc
+conda activate llm 
+
+export HF_HOME='hf_cache'
+cd "rlaif_hate"
+
+cls_prompt_type="negative"
+
+python -m Code.inference.model_inference \
+--data_file hatecot_train.csv \
+--model_path "Model/checkpoints/cls/llama-3.1-8b-instruct" \
+--model_name "hatecot-train_n-sample-5000_lora-0_sft-100" \
+--n_sample 200 \
+--output_marker_2 "EXPLANATION:" \
+--cls_prompt_type $cls_prompt_type
+
+conda deactivate

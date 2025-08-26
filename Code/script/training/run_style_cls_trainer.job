@@ -1,0 +1,21 @@
+#!/bin/bash
+#SBATCH --qos=huge-long
+#SBATCH --partition=clip
+#SBATCH --account=clip
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=2
+#SBATCH --mem=32GB
+#SBATCH --gres=gpu:rtxa6000:1
+#SBATCH --time=1:00:00
+#SBATCH --output="Code/script/slurm_output/slurm-%A_%x.out"
+
+source ~/.bashrc
+conda activate llm 
+
+export HF_HOME='hf_cache'
+cd "rlaif_hate"
+
+python -m Code.trainer.style_cls_trainer \
+--data_file hatexplain_orig_train_128_output.csv \
+--num_epochs 4
