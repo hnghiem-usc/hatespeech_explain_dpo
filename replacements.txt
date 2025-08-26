@@ -1,0 +1,5 @@
+regex:hf_[A-Za-z0-9]{32,}==>HF_TOKEN_REDACTED
+
+literal:/_fs/REDACTED==>/fs/REDACTED
+literal:nghiem/hf_cache==>hf_cache
+literal:Models==>Models
